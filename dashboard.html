@@ -1,0 +1,63 @@
+<!DOCTYPE html5>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Job Portal</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/forms.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+    
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">JobPortal</a>
+            </div>
+            <button class="menu-toggle">☰</button>
+            <ul class="nav-links" id="main-nav">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="jobs.html">Find Jobs</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;" id="auth-links">
+                    <!-- Injected by JS -->
+                </div>
+            </ul>
+        </div>
+    </header>
+    <main class="container dashboard-container">
+        <aside class="sidebar">
+            <div style="margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                <h3 id="user-name" style="font-size: 1.1rem;">User Name</h3>
+                <p id="user-role" style="color: var(--text-light); font-size: 0.9rem;">Role</p>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active">Overview</a></li>
+                <li><a href="#">Profile Settings</a></li>
+                <li><a href="#">Notifications</a></li>
+                <li style="margin-top: 2rem;"><a href="#" onclick="logout()"
+                        style="color: var(--error-color);">Logout</a></li>
+            </ul>
+        </aside>
+
+        <section class="dashboard-content" id="dashboard-view">
+            <!-- Injected by dashboard.js -->
+        </section>
+    </main>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html5>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Find Your Dream Job</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/forms.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">JobPortal</a>
+            </div>
+            <button class="menu-toggle">☰</button>
+            <ul class="nav-links" id="main-nav">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="jobs.html">Find Jobs</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;" id="auth-links">
+                    <!-- Injected by JS -->
+                </div>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Find Your Dream Job Today</h1>
+                <p>Connecting thousands of job seekers with top employers. Browse listings, upload your resume, and get
+                    hired.</p>
+
+                <form action="jobs.html" class="search-bar"> 
+                    <div class="search-input-group">
+                        <input type="text" name="q" placeholder="Job title or keyword">
+                    </div>
+                    <div class="search-input-group">
+                        <input type="text" name="location" placeholder="City or location">
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="padding-left: 2rem; padding-right: 2rem;">Search</button>
+                </form>
+
+                <div class="mt-4"
+                    style="display: flex; justify-content: center; gap: 2rem; color: var(--text-light); font-weight: 500;">
+                    <div><strong style="color: var(--text-color);">10k+</strong> Jobs Posted</div>
+                    <div><strong style="color: var(--text-color);">5k+</strong> Companies</div>
+                    <div><strong style="color: var(--text-color);">20k+</strong> Users</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Categories -->
+        <section class="container" style="padding: 4rem 1.5rem;">
+            <h2 class="section-title">Popular Categories</h2>
+            <div class="grid-4">
+                <div class="card text-center" style="padding: 2rem;">
+                    <h3>Development</h3>
+                    <p class="mt-1" style="color: var(--primary-color);">150+ Openings</p>
+                </div>
+                <div class="card text-center" style="padding: 2rem;">
+                    <h3>Design</h3>
+                    <p class="mt-1" style="color: var(--primary-color);">80+ Openings</p>
+                </div>
+                <div class="card text-center" style="padding: 2rem;">
+                    <h3>Marketing</h3>
+                    <p class="mt-1" style="color: var(--primary-color);">120+ Openings</p>
+                </div>
+                <div class="card text-center" style="padding: 2rem;">
+                    <h3>Finance</h3>
+                    <p class="mt-1" style="color: var(--primary-color);">60+ Openings</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="background-color: #1e40af; padding: 5rem 0; color: white; text-align: center; border-radius: 15px; margin-left: 8rem;  margin-right: 8rem;  margin-bottom: 3rem;">
+            <div class="container">
+                <h2 style="color: white; margin-bottom: 1.5rem;">For Employers</h2>
+                <p style="max-width: 600px; margin: 0 auto 2rem; opacity: 0.9; font-size: 1.1rem;">Find the best talent
+                    for your company. specialized hiring solutions for all industries.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <a href="register.html" class="btn" style="background-color: white; color: #1e40af;">Post a Job</a>
+                    <a href="contact.html" class="btn" style="border: 1px solid white; color: white;">Contact Sales</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>JobPortal</h4>
+                    <p style="opacity: 0.8; line-height: 1.6;">The smartest way to find your next career move. Built for
+                        professionals and employers.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>For Candidates</h4>
+                    <ul>
+                        <li><a href="jobs.html">Browse Jobs</a></li>
+                        <li><a href="companies.html">Browse Companies</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>For Employers</h4>
+                    <ul>
+                        <li><a href="post-job.html">Post a Job</a></li>
+                        <li><a href="dashboard.html">Employer Dashboard</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="register.html">Rgister Now</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 JobPortal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

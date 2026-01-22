@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jobs - Job Portal</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/forms.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+   
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">JobPortal</a>
+            </div>
+            <button class="menu-toggle">☰</button>
+            <ul class="nav-links" id="main-nav">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="jobs.html">Find Jobs</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;" id="auth-links">
+                    <!-- Injected by JS -->
+                </div>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+        <div class="grid-4" style="grid-template-columns: 1fr 3fr;">
+            <!-- Sidebar -->
+            <aside>
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Filters</h3>
+
+                    <div class="form-group">
+                        <label>Job Type</label>
+                        <select id="filter-type" class="form-select">
+                            <option value="all">All Types</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="filter-category" class="form-select">
+                            <option value="all">All Categories</option>
+                            <option value="Development">Development</option>
+                            <option value="Design">Design</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                    </div>
+
+                    <button id="apply-filters" class="btn btn-primary" style="width: 100%;">Apply</button>
+                </div>
+            </aside>
+
+            <!-- Job List -->
+            <section>
+                <div style="margin-bottom: 2rem;">
+                    <input type="text" id="search-input" class="form-input" placeholder="Search by title or keyword..."
+                        style="padding: 1rem;">
+                </div>
+                <div id="jobs-container" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <!-- Jobs Injected Here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>JobPortal</h4>
+                    <p style="opacity: 0.8; line-height: 1.6;">The smartest way to find your next career move. Built for
+                        professionals and employers.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>For Candidates</h4>
+                    <ul>
+                        <li><a href="jobs.html">Browse Jobs</a></li>
+                        <li><a href="companies.html">Browse Companies</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>For Employers</h4>
+                    <ul>
+                        <li><a href="post-job.html">Post a Job</a></li>
+                        <li><a href="dashboard.html">Employer Dashboard</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="register.html">Rgister Now</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 JobPortal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/jobs.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderJobs();
+
+            document.getElementById('apply-filters').addEventListener('click', renderJobs);
+            document.getElementById('search-input').addEventListener('input', renderJobs);
+        });
+
+        function renderJobs() {
+            const query = document.getElementById('search-input').value;
+            const type = document.getElementById('filter-type').value;
+            const category = document.getElementById('filter-category').value;
+
+            const jobs = JobManager.searchJobs(query, null, type, category);
+            const container = document.getElementById('jobs-container');
+
+            if (jobs.length === 0) {
+                container.innerHTML = '<p class="text-center" style="color: var(--text-light);">No jobs found matching your criteria.</p>';
+                return;
+            }
+
+            container.innerHTML = jobs.map(job => `
+                <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;"><a href="job-details.html?id=${job.id}" style="color: var(--text-color);">${job.title}</a></h3>
+                        <div style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            <span style="margin-right: 1rem;">${job.type}</span>
+                            <span>${job.location}</span>
+                        </div>
+                        <span style="background: #eff6ff; color: var(--primary-color); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">${job.category}</span>
+                    </div>
+                    <a href="job-details.html?id=${job.id}" class="btn btn-outline">View Details</a>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+
+</html>

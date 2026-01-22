@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details - Job Portal</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+    
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">JobPortal</a>
+            </div>
+            <button class="menu-toggle">☰</button>
+            <ul class="nav-links" id="main-nav">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="jobs.html">Find Jobs</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;" id="auth-links">
+                    <!-- Injected by JS -->
+                </div>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 4rem; padding-bottom: 4rem;">
+        <div id="job-content" style="max-width: 800px; margin: 0 auto;">
+            <!-- Injected by JS -->
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>JobPortal</h4>
+                    <p style="opacity: 0.8; line-height: 1.6;">The smartest way to find your next career move. Built for
+                        professionals and employers.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>For Candidates</h4>
+                    <ul>
+                        <li><a href="jobs.html">Browse Jobs</a></li>
+                        <li><a href="companies.html">Browse Companies</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>For Employers</h4>
+                    <ul>
+                        <li><a href="post-job.html">Post a Job</a></li>
+                        <li><a href="dashboard.html">Employer Dashboard</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="register.html">Rgister Now</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 JobPortal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/jobs.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            if (!id) {
+                window.location.href = 'jobs.html';
+                return;
+            }
+
+            const job = JobManager.getJob(id);
+            if (!job) {
+                document.getElementById('job-content').innerHTML = '<h2>Job not found</h2>';
+                return;
+            }
+
+            const user = Auth.getUser();
+            const applyButton = user && user.role === 'candidate'
+                ? `<a href="apply-job.html?id=${job.id}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Apply Now</a>`
+                : user && user.role === 'employer'
+                    ? ''
+                    : `<a href="login.html" class="btn btn-primary">Login to Apply</a>`;
+
+            document.getElementById('job-content').innerHTML = `
+                <div class="card" style="padding: 3rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
+                        <div>
+                            <h1 style="margin-bottom: 0.5rem; font-size: 2rem;">${job.title}</h1>
+                            <p style="color: var(--text-light); font-size: 1.1rem;">${job.location} &bull; ${job.type}</p>
+                        </div>
+                        <span style="background: #eff6ff; color: var(--primary-color); padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600;">${job.salary}</span>
+                    </div>
+
+                    <div style="margin-bottom: 3rem; border-top: 1px solid var(--border-color); padding-top: 2rem;">
+                        <h3>Description</h3>
+                        <p style="color: var(--text-light); white-space: pre-line;">${job.description}</p>
+                    </div>
+
+                    <div style="margin-bottom: 3rem;">
+                        <h3>Requirements</h3>
+                        <p style="color: var(--text-light); white-space: pre-line;">${job.requirements}</p>
+                    </div>
+
+                    <div style="text-align: center;">
+                        ${applyButton}
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+
+</html>
